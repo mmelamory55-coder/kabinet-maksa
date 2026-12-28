@@ -114,7 +114,7 @@ body.night .stamp{color:var(--goldlight)}
   text-align:right;margin:-6px 0 18px} body.night .margin-note{color:var(--goldlight)}
 
 /* ── фотографии ── */
-.gallery{display:flex;justify-content:center;gap:26px;flex-wrap:wrap;margin:26px 0 10px}
+.gallery{display:flex;justify-content:center;align-items:flex-start;gap:26px;flex-wrap:wrap;margin:26px 0 10px}
 .photo{margin:0;width:216px;background:#fffdf4;padding:9px 9px 12px;border:1px solid var(--gold);
   box-shadow:0 10px 26px rgba(60,40,5,.28), inset 0 0 0 1px #fff;position:relative;
   transform:rotate(-1.4deg);transition:transform .35s,box-shadow .35s;overflow:hidden}
@@ -124,14 +124,23 @@ body.night .stamp{color:var(--goldlight)}
   background:linear-gradient(90deg,transparent,rgba(255,255,240,.55),transparent);transition:left .6s;z-index:3}
 .photo:hover{transform:rotate(0) translateY(-8px) scale(1.04);box-shadow:0 22px 44px rgba(60,40,5,.4);z-index:5}
 .photo:hover::after{left:130%}
-.photo img{display:block;width:100%;height:288px;object-fit:cover;filter:sepia(.28) contrast(1.03)}
+.photo img{display:block;width:auto;height:auto;max-width:100%;max-height:360px;margin:0 auto;object-fit:contain;filter:sepia(.28) contrast(1.03)}
 body.night .photo img{filter:sepia(.3) brightness(.85)}
 .photo figcaption{font-style:italic;font-size:.8rem;color:#6b5b41;text-align:center;padding-top:9px;line-height:1.4}
 .photo.img-fallback img{display:none}
 .photo.img-fallback .ph{display:flex}
 .photo .ph{display:none;height:288px;align-items:center;justify-content:center;font-size:3rem;color:var(--gold);
   background:repeating-linear-gradient(0deg,rgba(184,134,11,.08) 0 1px,transparent 1px 18px),#f6efdc}
-@media(max-width:560px){.photo{width:44%}.photo img,.photo .ph{height:200px}}
+@media(max-width:560px){.photo{width:44%}.photo img{max-height:260px}.photo .ph{height:200px}}
+/* ── просмотр фото по клику ── */
+.photo img{cursor:zoom-in}
+#lkb{position:fixed;inset:0;background:rgba(18,8,4,.92);display:none;align-items:center;justify-content:center;
+  z-index:300;padding:22px;cursor:zoom-out}
+#lkb.show{display:flex}
+#lkb img{max-width:min(94vw,760px);max-height:92vh;border:10px solid #fffdf4;border-radius:2px;
+  box-shadow:0 30px 80px rgba(0,0,0,.7);transform:rotate(-.6deg)}
+body.night #lkb img{border-color:#12303a}
+#lkb .x{position:absolute;top:14px;right:22px;color:#f3e5ab;font-size:1.6rem;font-family:'Playfair Display',serif}
 
 /* ── квизы ── */
 .quiz{margin:40px 0;padding:22px 24px;background:var(--card);border:1px solid var(--gold);border-radius:12px;
@@ -278,15 +287,18 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>Декабрь. Нева ещё не встала, вода идёт чёрная, тяжёлая, город звучит на полтона ниже, чем летом. У меня за спиной две смены и вызов, которого не должно было быть. У меня в прихожей стоят четыре коробки с отчётами, которые никто не просил меня собирать. У меня в шкафу висит платье в чехле, и я четыре года не снимаю чехол.</p>
     <p>И у меня есть десять дней.</p>
     <p>С двадцать третьего декабря меня отделяет десять вечеров, и в каждом — по десять незнакомых слов. Сто слов. Я считаю их, как считают таблетки в курсе: не потому что помогает, а потому что структура — это единственное, что можно поставить между собой и паникой.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/010.1.jpg" alt="На кровати с лепестками роз"><span class="ph">❦</span><figcaption>Сто слов. Десять вечеров.</figcaption></figure>
+    </div>
     <p>Эта история не про любовь. То есть про любовь, но не только.</p>
     <p>Про то, как женщина, у которой в шкафу висела одна пара джинсов, а в голове — одна детская кроватка, за четыре года научилась держать спину, считать деньги и говорить «нет».</p>
     <p>Она начинается не с него. Она начинается с того, что я была никем — и очень устала быть никем.</p>
     <div class="quiz" data-q="q1"></div>
     <div class="plate">Нева ещё не встала. Вода чёрная, тяжёлая</div>
     <div class="gallery">
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-neva/300/420" alt="Чёрная вода Невы"><span class="ph">❦</span><figcaption>Декабрь. Город на полтона ниже.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-light/300/420" alt="Свет в окне"><span class="ph">❦</span><figcaption>Лампы всё равно горят.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-dress/300/420" alt="Платье в чехле"><span class="ph">❦</span><figcaption>Платье, которое четыре года не снимают с чехла.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/034.jpg" alt="Ночная набережная над чёрной водой"><span class="ph">❦</span><figcaption>Декабрь. Город на полтона ниже.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/010.3.jpg" alt="Окно, ночной город, планшет"><span class="ph">❦</span><figcaption>Лампы всё равно горят.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/02.1.jpg" alt="Белое платье в пол"><span class="ph">❦</span><figcaption>Платье, которое четыре года не снимают с чехла.</figcaption></figure>
     </div>
   </section>
 
@@ -300,6 +312,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>Это называется обычная жизнь. Если не считать, что внутри у меня до сих пор горит свет, который включил другой человек.</p>
     <p class="dial">— Он уснул в двадцать три, — говорит Ксюша, натягивая пуховик в прихожей. — Зубы почистил сам. Требовал, чтобы я проверила.<br>— Он у нас аудитор.<br>— Он у вас директор, — говорит Ксюша и уходит.</p>
     <p>Я закрываю дверь и стою в темноте, слушая, как в глубине квартиры дышит четырёхлетний человек, который сегодня научился застёгивать куртку и теперь считает, что может всё.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/011.3.jpg" alt="Мама с сыном"><span class="ph">❦</span><figcaption>Дышит четырёхлетний человек.</figcaption></figure>
+    </div>
     <p>Ставлю чайник. Стягиваю сапоги и оставляю их там, где они упали, потому что до дивана слишком далеко, а до батареи — два шага. Включаю его музыку — ту, что теперь навсегда его. Cream Soda входит в комнату, как входит человек, которому здесь рады.</p>
     <p>В прихожей стоят коробки. Обувные и почтовые, с крышками, подписанными маркером: «2023, недельные», «2023, месячные», «квартальные», «годовые». Три года я вынимала из принтера то, что через минуту уезжало в шредер, и складывала в бумагу. Никто не просил. Я знала: цифры однажды расскажут мне правду обо мне.</p>
     <p>Внутри крышки первой коробки скотчем приклеена распечатка. Та самая таблица, которую мне год назад прислали в чат и которую я тогда боялась открыть.</p>
@@ -355,8 +370,8 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <div class="quiz" data-q="q4"></div>
     <div class="plate">Четыре коробки с отчётами. Никто не просил</div>
     <div class="gallery">
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-boxes/300/420" alt="Коробки с отчётами"><span class="ph">❦</span><figcaption>«2023, недельные». Цифры расскажут правду.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-tea/300/420" alt="Чашка двумя руками"><span class="ph">❦</span><figcaption>— Нормально. Это высшая оценка.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/026.jpg" alt="Схема отчёта: P&L и денежный поток"><span class="ph">❦</span><figcaption>«2023, недельные». Цифры расскажут правду.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/05.jpg" alt="Ночью с телефоном в постели"><span class="ph">❦</span><figcaption>— Нормально. Это высшая оценка.</figcaption></figure>
     </div>
   </section>
 
@@ -385,6 +400,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>Ночами я грела бутылочку и открывала телефон. Приложение показывало красные цифры, и я смотрела на них, как смотрят на температуру у ребёнка: если долго смотреть, станет понятнее. Не становилось.</p>
     <p>Я покупала не бизнес. Я покупала надежду в красивой упаковке. IPO айти-компаний, эфиры с обещанием кратного роста, люди с идеально белыми зубами и идеально ровной интонацией. Я повторяла за ними вслух. Я платила за право не думать и в голове видела иксы.</p>
     <p>Помню ночь, когда я закрыла приложение и пошла качать кроватку. Ребёнок спал, а я стояла над ним и думала очень отчётливо: у тебя мать — врач с десятью годами практики, которая не может объяснить, куда делись её деньги.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/4.jpg" alt="Мальчик под одеялом"><span class="ph">❦</span><figcaption>Ребёнок спал.</figcaption></figure>
+    </div>
     <p>Одежду я покупала, когда старая рвалась, и только на рынке. Рынок не задаёт вопросов и не имеет зеркал в три роста. Диплом лежал в папке, как просроченный пропуск.</p>
     <p>В тот вечер я ждала своего очередного гуру. Он не пришёл.</p>
     <p>Вместо него в студии сидел незнакомый мужчина в свитере. Я подумала: «Ну дед какой-то». Записываю это честно, потому что с этой фразы началась моя жизнь.</p>
@@ -411,9 +429,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <div class="quiz" data-q="q5"></div>
     <div class="plate">Детская кроватка и кухонный стол</div>
     <div class="gallery">
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-kitchen/300/420" alt="Кухня ночью"><span class="ph">❦</span><figcaption>Мир сузился до двух предметов.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-tv/300/420" alt="Эфир в студии"><span class="ph">❦</span><figcaption>«Ну дед какой-то». С этой фразы началась жизнь.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-ticket/300/420" alt="Билет на конференцию"><span class="ph">❦</span><figcaption>Билет за неделю. Никому не сказала.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/013.1.jpg" alt="Мама с сыном у окна"><span class="ph">❦</span><figcaption>Мир сузился до двух предметов.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/029.jpg" alt="Кадр из передачи «Деньги не спят»"><span class="ph">❦</span><figcaption>«Ну дед какой-то». С этой фразы началась жизнь.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/016.jpg" alt="Посадочный талон в аэропорту"><span class="ph">❦</span><figcaption>Билет за неделю. Никому не сказала.</figcaption></figure>
     </div>
   </section>
 
@@ -471,8 +489,8 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <div class="quiz" data-q="q6"></div>
     <div class="plate">Сорок секунд. Иногда жизнь меняет не год, а сорок секунд</div>
     <div class="gallery">
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-elevator/300/420" alt="Зеркальная кабина лифта"><span class="ph">❦</span><figcaption>Сорок сантиметров. Цифра над дверью.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-coffee/300/420" alt="Стаканчик на стойке"><span class="ph">❦</span><figcaption>Поставил стаканчик, как ставят инструмент.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/08.jpg" alt="Белая рубашка, чёрный пиджак"><span class="ph">❦</span><figcaption>Сорок сантиметров. Цифра над дверью.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/022.jpg" alt="Бежевый блейзер в лобби"><span class="ph">❦</span><figcaption>Поставил стаканчик, как ставят инструмент.</figcaption></figure>
     </div>
   </section>
 
@@ -488,6 +506,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>А через неделю я поняла.</p>
     <p>Он не про милоту. Он вообще не про внешность — про внешность он говорил отдельно и отдельно, спокойно, как о погоде за окном. Ангелочек он говорил ровно в те секунды, когда я начинала себя уменьшать. Это было не обращение. Это был стоп-кран. Слово, вставленное в разговор так, чтобы я об него споткнулась и услышала, что я только что сказала.</p>
     <blockquote>Ангел — это не тот, кто милый. Ангел — это тот, кто летает.</blockquote>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/02.jpg" alt="Белое платье и фата"><span class="ph">❦</span><figcaption>Ангел — это тот, кто летает.</figcaption></figure>
+    </div>
     <p>Он назвал меня так, когда я ещё ходила. Когда я вообще не отрывала ног от земли и не собиралась. Он выдал мне имя авансом — как выдают кредит под будущую выручку, которой ещё нет, но которую кто-то уже посчитал.</p>
     <p>Дома я открыла ноутбук и набрала в поиске «ангел этимология», потому что мне надо было чем-то закрыть это слово, как закрывают рану, пока не доедешь до больницы.</p>
     <p>И прочитала.</p>
@@ -516,6 +537,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>Пятнадцать километров в день, до и после смены. Холодный руль, ветер в лицо, ноги гудят, голова впервые за день молчит. Город вечером пустой, красивый, и он весь мой, потому что я единственная, кто едет по нему не по делу, а по любви.</p>
     <p>Я похудела на восемь килограммов за три месяца и не заметила, в какой момент перестала покупать одежду, которая не обтягивает.</p>
     <p>Да, Макс всегда говорил, что я очень красивая. Говорил буднично, как говорят о погоде за окном: без подарка, без заслуги, без «за то что». И я не могла спорить с фактом, потому что факт был произнесён тем же голосом, которым произносят «выручка выросла на двенадцать процентов».</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/010.2.jpg" alt="Вечернее платье, вдвоём"><span class="ph">❦</span><figcaption>Он говорил это буднично, как о погоде за окном.</figcaption></figure>
+    </div>
     <p>Я рассказывала ему про свои инвестиционные провалы. Он всегда шутил и смеялся. Не зло — так смеются, когда видят человека, который пытался плыть, не зная, что вода мокрая.</p>
     <p>В тот вечер Макс позвонил мне в двадцать три сорок — я потом заметила, что он вообще всегда звонил мне в это время, будто у него тоже была смена, которая заканчивалась вместе с моей.</p>
     <p><i>«У меня для тебя задание. Блокнот. Каждый день десять незнакомых слов. Не выписать — уметь объяснить».</i></p>
@@ -531,9 +555,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <div class="quiz" data-q="q7"></div>
     <div class="plate">Хлорка. Кафель. Женщины в шапочках</div>
     <div class="gallery">
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-pool/300/420" alt="Бассейн"><span class="ph">❦</span><figcaption>Там не надо быть красивой. Там надо быть в воде.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-scooter/300/420" alt="Вечерний город"><span class="ph">❦</span><figcaption>Пятнадцать километров в день. По любви.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-snow/300/420" alt="Мокрый снег"><span class="ph">❦</span><figcaption>Петербургский снег: не падает, а висит.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/9.jpg" alt="У моря в белом пальто"><span class="ph">❦</span><figcaption>Там не надо быть красивой. Там надо быть в воде.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/031.jpg" alt="Разводной мост ночью"><span class="ph">❦</span><figcaption>Пятнадцать километров в день. По любви.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/01.1.jpg" alt="На невской набережной зимой"><span class="ph">❦</span><figcaption>Петербургский снег: не падает, а висит.</figcaption></figure>
     </div>
   </section>
 
@@ -564,6 +588,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>Он рассказывал про теорию игр, и я пропала.</p>
     <p>Дилемма заключённого. Равновесие Нэша — состояние, из которого никому не выгодно выходить одному, даже если всем вместе было бы лучше. Я слушала и узнавала свою жизнь: сколько лет я находилась в равновесии, где мне было плохо, но выйти первой было страшно.</p>
     <blockquote>— Люди не злые. Люди в стимулах. Измени стимулы — изменишь игру.</blockquote>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/11.jpg" alt="В розовом пиджаке у шахматной фигуры"><span class="ph">❦</span><figcaption>Люди не злые. Люди в стимулах.</figcaption></figure>
+    </div>
     <p>Я перестала спрашивать «за что они так со мной». Я начала спрашивать: «в какую игру я играю и кто написал правила».</p>
     <p>Оказалось, правила могу писать я. Это была самая дорогая строчка во всём курсе, и она не стоила ни рубля.</p>
     <div class="quiz" data-q="q9"></div>
@@ -621,8 +648,14 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>Потом было зеркало.</p>
     <p class="dial">— Тебе нужен лексикон, — сказал он. — Ты умная, но говоришь как человек, который извиняется за то, что говорит.</p>
     <p>Задание было зверское: заучивать его интервью наизусть. Перед зеркалом. Каждую фразу — по сотне раз.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/3.2.jpg" alt="Утро с бигуди"><span class="ph">❦</span><figcaption>Перед зеркалом. Каждую фразу — по сотне раз.</figcaption></figure>
+    </div>
     <p>Я стояла в ванной, с зубной щёткой в стакане вместо микрофона, и повторяла. Сначала как попугай. Потом — и это было волшебство — я начала слышать, где он делает паузу. Где снижает голос, чтобы его услышали внимательнее. Где не отвечает сразу, потому что пауза — тоже часть ответа.</p>
     <p>Однажды в дверях появился Димка.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/011.4.jpg" alt="Мальчик в жёлтой куртке"><span class="ph">❦</span><figcaption>— Мам, ты с кем разговариваешь? — С собой.</figcaption></figure>
+    </div>
     <p class="dial">— Мам, ты с кем разговариваешь?<br>— С собой.<br>— А почему ты так говоришь? Ты обычно так не говоришь.</p>
     <p>Он ходил за мной как хвостик и так смешно повторял за мной экономические термины.</p>
     <p>Через месяц я поймала себя на том, что говорю с заведующей его интонацией. Не словами — дыханием. Она перестала перебивать меня на середине фразы, и я тогда списала это на её характер.</p>
@@ -639,9 +672,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p><b>Баланс не сходился.</b></p>
     <div class="plate">Блокнот в клетку. Сто двадцать рублей. Переход</div>
     <div class="gallery">
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-notebook/300/420" alt="Блокнот в клетку"><span class="ph">❦</span><figcaption>Если есть дата — это документ, а не мечта.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-car/300/420" alt="Машина у набережной"><span class="ph">❦</span><figcaption>Двадцать минут и сорок. Наша арифметика.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-mirror/300/420" alt="Зеркало и щётка"><span class="ph">❦</span><figcaption>Зубная щётка вместо микрофона. По сотне раз.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/027.jpg" alt="Схема баланса"><span class="ph">❦</span><figcaption>Если есть дата — это документ, а не мечта.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/012.jpg" alt="Вдвоём у моря"><span class="ph">❦</span><figcaption>Двадцать минут и сорок. Наша арифметика.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/3.1.jpg" alt="Утро с бигуди"><span class="ph">❦</span><figcaption>Зубная щётка вместо микрофона. По сотне раз.</figcaption></figure>
     </div>
   </section>
 
@@ -668,6 +701,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>Деньги ушли дважды. Их не было в двух местах одновременно — они были в одном, а я списала их два раза.</p>
     <p>Детская, смешная ошибка. Сорок два миллиона, из-за которых я почти сдалась.</p>
     <p>Я села и захохотала. Одна, в кухне, в половине двенадцатого, с распечаткой в руках. Димка спал за стеной. Чайник шумел. Баланс сошёлся до рубля, и это было самое красивое зрелище, которое я видела за год — красивее Невы, красивее себя в новом платье.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/024.jpg" alt="Мальчик спит за столом"><span class="ph">❦</span><figcaption>Димка спал за стеной.</figcaption></figure>
+    </div>
     <p>У меня получилось в четверг.</p>
     <p>Он слушал, не перебивая. Я говорила двадцать минут: что за компания, что я вижу в динамике, какие взяла допущения и почему именно эти, где я не уверена, что я считаю риском, а что — просто шумом. Я назвала вердикт. Я назвала цену, при которой купила бы, и цену, при которой не купила бы ни за что.</p>
     <p>Он задал три вопроса.</p>
@@ -685,6 +721,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>Это было не «он меня похвалил».</p>
     <p>Это было: я довела до сходимости то, что не моё. Чужую компанию, чужие деньги, чужую жизнь — и она сошлась. Значит, я умею.</p>
     <p>В наушниках — «Хулиномика» Алексея Маркова, где матом объясняют то, что учебники объясняют скучно. Потом Лефевр, «Воспоминания биржевого спекулянта», 1923 год, человек, чьё имя было не его именем. Я слушала и понимала: за сто лет не изменилось ничего, потому что не изменилась человеческая природа.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/030.jpg" alt="Книга «Хулиномика 3.0»"><span class="ph">❦</span><figcaption>«Хулиномика» Алексея Маркова. Матом — то, что учебники объясняют скучно.</figcaption></figure>
+    </div>
     <p>Он велел вечером поискать истории успеха и начать заучивать имена. Не восхищаться — разбирать.</p>
     <p>Кто, в каком году, какой актив, почему именно тогда, что было у него, чего не было у других: доступ, издержки, время сделки, терпимость к неопределённости. Я с интересом выписывала фамилии и рядом — механику.</p>
     <p>И постепенно «повезло» превратилось в «совпали четыре условия, три из которых можно было создать».</p>
@@ -721,6 +760,10 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>Я знаю этот признак. Так худеют не в спортзале.</p>
     <p><b>Я всегда опаздывала.</b></p>
     <p>Он ждал, посматривая на часы. Я подбегала — запыхавшаяся, с растрёпанными волосами, с извинениями, которые застревали в горле. Он качал головой и улыбался так, что в груди становилось тепло и стыдно одновременно.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/01.jpg" alt="Девушка смотрит на часы на набережной"><span class="ph">❦</span><figcaption>Я всегда опаздывала.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/033.jpg" alt="Мужчина смотрит на часы на закате"><span class="ph">❦</span><figcaption>Он ждал, посматривая на часы.</figcaption></figure>
+    </div>
     <p>А потом мы шли. Гранит, ветер с Невы, огни фонарей, вода, которая всегда темнее, чем небо. Мы целовались у всех на виду, и нам было плевать на прохожих. Его рука на моей талии — и я была не просто женщиной, я была героиней.</p>
     <p>Он научил меня ценить минуту — тем, что тратил свои минуты на ожидание меня. Я до сих пор прихожу вовремя. Не потому, что дисциплина. Потому что я помню, как выглядит человек, который ждёт.</p>
     <div class="plate">Он научил меня ценить минуту — тем, что тратил свои минуты на ожидание меня</div>
@@ -741,6 +784,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p><b>Стул фагота пустой.</b></p>
     <p>Я вижу его отчётливо: пустой стул, пюпитр, ноты, брошенная на спинку чёрная куртка. Инструмента нет. Значит, он ушёл не на пять минут. Он ушёл с футляром.</p>
     <p>Я вышла к служебному входу, потому что у меня были цветы — глупые, огромные, белые хризантемы, купленные у метро, — и потому что я ещё не знала, что есть двери, к которым не подходят.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/023.jpg" alt="Букет красных роз"><span class="ph">❦</span><figcaption>У меня были цветы.</figcaption></figure>
+    </div>
     <p>Он стоял у чёрной машины. Пальто нараспашку, футляр в левой руке. Рядом — мужчина в короткой куртке, с папкой. Не музыкант. У музыкантов другие руки.</p>
     <p>Он говорил быстро и тихо, и я не слышала слов, но я видела плечи. У него были плечи человека, который держит низ за трёх.</p>
     <p>Он поднял голову и увидел меня.</p>
@@ -754,9 +800,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>Я узнала её мгновенно. Я сама говорю её пациенткам по двадцать раз в неделю.</p>
     <div class="plate">Он держит низ</div>
     <div class="gallery">
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-theatre/300/420" alt="Мариинский театр"><span class="ph">❦</span><figcaption>Первый ряд. Программка двумя руками.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-bassoon/300/420" alt="Пустой стул в оркестре"><span class="ph">❦</span><figcaption>Деревянные встают. Стул фагота пустой.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-flowers/300/420" alt="Белые хризантемы на снегу"><span class="ph">❦</span><figcaption>Цветы, которые начали замерзать в целлофане.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/04.2.jpg" alt="У театральной шторы"><span class="ph">❦</span><figcaption>Первый ряд. Программка двумя руками.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/04.jpg" alt="Фагот в оркестре"><span class="ph">❦</span><figcaption>Деревянные встают. Стул фагота пустой.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/015.jpg" alt="Жёлтые цветы и мужчина позади"><span class="ph">❦</span><figcaption>Цветы, которые начали замерзать в целлофане.</figcaption></figure>
     </div>
 
     <div class="stamp"><span>19 декабря, ночь</span><span class="dots" data-passed="6"></span><span>осталось четыре дня · сорок слов</span></div>
@@ -771,6 +817,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>А потом посмотрела: профессора, доктора наук, заведующие — все едят ножом и вилкой, спокойно, не спеша, и никто не рождается с этим знанием. Все когда-то научились.</p>
     <p>«Отель Европа». «Гельвеция». «Астория». «Космос». «Новотель» на Маяковской. «Амбассадор». «Хилтон». Лахта Центр. Сервировка, приборы, вода, свет, дорогие блюда, которые надо есть медленно.</p>
     <p>Врачебная конференция, вечерний банкет, столы на двадцать человек, и приборы, которых больше, чем пальцев.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/06.jpg" alt="Красное платье и белые перчатки в зале"><span class="ph">❦</span><figcaption>Столы на двадцать человек. Приборов больше, чем пальцев.</figcaption></figure>
+    </div>
     <p>Я села и в течение сорока секунд поняла, что не знаю, что делать с тремя вилками.</p>
     <p>Слева три. Справа два ножа и ложка. Сверху бокал для воды, бокал для белого, бокал для красного — и я не понимала, зачем человеку столько воды.</p>
     <p>Я взяла ту, что лежала ближе.</p>
@@ -845,8 +894,8 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p><b>Десять слов про то, как разоряются люди.<br>Ни одного про то, как их спасают.</b></p>
     <p>Я смотрю на страницу и думаю: язык честнее нас. Он выдаёт то, что мы действительно думаем, ещё до того, как мы это сформулировали.</p>
     <div class="gallery">
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-copy/300/420" alt="Копицентр ночью"><span class="ph">❦</span><figcaption>Гороховая. Горячий пластик. «Шеф».</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-target/300/420" alt="Мишень"><span class="ph">❦</span><figcaption>Тишина внутри важнее мишени снаружи.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/025.jpg" alt="Ночной стол с двумя мониторами"><span class="ph">❦</span><figcaption>Гороховая. Горячий пластик. «Шеф».</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/12.jpg" alt="В стрелковом клубе: наушники и пистолет"><span class="ph">❦</span><figcaption>Тишина внутри важнее мишени снаружи.</figcaption></figure>
     </div>
   </section>
 
@@ -894,8 +943,8 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <div class="quiz" data-q="q14"></div>
     <div class="plate">Паника — это скидка за чужой страх</div>
     <div class="gallery">
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-train/300/420" alt="Электричка, сосны"><span class="ph">❦</span><figcaption>Телефон к окну. Пять раз по триста.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-pines/300/420" alt="Сосны за окном"><span class="ph">❦</span><figcaption>В электричке всегда одинаково: июль и декабрь.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/016.1.jpg" alt="Сон в самолёте"><span class="ph">❦</span><figcaption>Телефон к окну. Пять раз по триста.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/05.1.jpg" alt="Крупный портрет"><span class="ph">❦</span><figcaption>В электричке всегда одинаково: июль и декабрь.</figcaption></figure>
     </div>
     <p>В 19:40 телефон вибрирует трижды. Ирина Львовна.</p>
     <p>Я беру трубку и слышу не её голос, а фон: каталка, чей-то плач, объявление по громкой.</p>
@@ -917,10 +966,19 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>Он смотрит на меня. Потом уходит читать.</p>
     <p>У меня трясутся руки. Уже после. Как всегда.</p>
     <p>В час ночи я уже дома.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/010.jpg" alt="Ночной портрет в постели"><span class="ph">❦</span><figcaption>В час ночи я уже дома.</figcaption></figure>
+    </div>
     <p>Дима спит поперёк кровати, заняв семьдесят процентов площади, как миноритарий, который на самом деле контролирует общество.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/7.jpg" alt="Мальчик спит в кровати"><span class="ph">❦</span><figcaption>Дима спит поперёк кровати.</figcaption></figure>
+    </div>
     <div class="margin-note">Дима любит спать 😴</div>
     <p>Я подхожу к шкафу и снимаю с платья чехол.</p>
     <p>Оно висит и молчит. Кремовое, с золотом в нитке, то самое, в котором я стояла в примерочной и смотрела на женщину, которую не выбирала много лет, — и она наконец была мной.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/018.jpg" alt="Кремовое платье с золотой вышивкой"><span class="ph">❦</span><figcaption>Кремовое, с золотом в нитке.</figcaption></figure>
+    </div>
     <p>Я держу ткань в руке тридцать секунд.</p>
     <p>И надеваю чехол обратно.</p>
     <p>У него наступило трудное время. Я это знаю. Я не знала какое — он не рассказывал, и я не имела права требовать. Но говорила себе: у взрослого мужчины есть работа, у работы есть тайны.</p>
@@ -935,6 +993,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>В шесть сорок я снимаю с платья чехол.</p>
     <p>Ничего не случилось. Не было приглашения, не было театра, не было его звонка. Есть обычный рабочий день: эксцизия в восемь, приём с девяти, кольпоскопия в одиннадцать, УЗИ до вечера.</p>
     <p>Я крашусь сорок минут, а не два часа. Я не проверяю себя в каждом стекле лифта. Я надеваю пальто поверх платья и иду по декабрьской соли в туфлях, и мне тепло изнутри, как от чая, выпитого слишком быстро.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/3.jpg" alt="Утро с бигуди"><span class="ph">❦</span><figcaption>Сорок минут, а не два часа.</figcaption></figure>
+    </div>
     <p>В ординаторской Люда поднимает глаза от журнала.</p>
     <p class="dial">— Ой. У вас праздник?<br>— Нет, — говорю я. — Вторник.</p>
     <p>Она смеётся и возвращается в журнал, а я вешаю пальто и вижу в стекле шкафа женщину, которую не выбирала много лет.</p>
@@ -964,9 +1025,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>За четыре года я выучила много английских терминов, но самые дорогие слова в любом языке — простые. «Пожалуйста» стоит ровно столько, сколько стоит человек, который его написал.</p>
     <div class="plate">Между двумя ударами сердца</div>
     <div class="gallery">
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-hospital/300/420" alt="Коридор больницы"><span class="ph">❦</span><figcaption>Халат поверх платья. Никто не знает.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-gloves/300/420" alt="Перчатки"><span class="ph">❦</span><figcaption>Руки трясутся уже после. Как всегда.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-doc/300/420" alt="Документ с датой"><span class="ph">❦</span><figcaption>Документ — это память.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/08.1.jpg" alt="Белое платье с рюшами"><span class="ph">❦</span><figcaption>Халат поверх платья. Никто не знает.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/06.1.jpg" alt="Красное платье и белые перчатки"><span class="ph">❦</span><figcaption>Руки трясутся уже после. Как всегда.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/028.jpg" alt="С фотографиями в руках"><span class="ph">❦</span><figcaption>Документ — это память.</figcaption></figure>
     </div>
   </section>
 
@@ -1019,8 +1080,8 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p><b>Я никого не ждала. Я просто шла.</b></p>
     <div class="quiz" data-q="q15"></div>
     <div class="gallery">
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-board/300/420" alt="Магнитная доска с датами"><span class="ph">❦</span><figcaption>Платёжный календарь без источника денег.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-lid/300/420" alt="Крышка от коробки с расчётом"><span class="ph">❦</span><figcaption>Три столбца. Сначала описать, что видишь.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/014.1.jpg" alt="Портрет в чёрном на одно плечо"><span class="ph">❦</span><figcaption>Платёжный календарь без источника денег.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/07.1.jpg" alt="Портрет в синем платье"><span class="ph">❦</span><figcaption>Три столбца. Сначала описать, что видишь.</figcaption></figure>
     </div>
   </section>
 
@@ -1031,6 +1092,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <div class="orn">✦ ❦ ✦</div>
     <div class="plate" style="margin-top:20px">Ноябрь 2024-го. До сегодняшнего вторника — два года и один месяц</div>
     <p>Мы расстались в ноябре, и я жила как живут после операции: аккуратно, по расписанию, не поднимая тяжёлого.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/013.jpg" alt="Мама с сыном у окна"><span class="ph">❦</span><figcaption>Я жила как живут после операции.</figcaption></figure>
+    </div>
     <p>Он лежал в стойке у метро, глянцевый, тёплый от чужих рук. Новый ЖК на берегу Невы, там, где начинается улица Дыбенко. Бизнес-класс. Несколько домов, а в центре — две огромные горящие башни.</p>
     <p>Они горели на рендере тем самым закатным огнём, каким горит стекло, когда солнце уже ушло, а дом ещё держит его в себе.</p>
     <p>Я стояла у турникета и не могла идти.</p>
@@ -1065,9 +1129,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <blockquote>Иногда судьба посылает нам людей не для того, чтобы они остались навсегда. А для того, чтобы они разбудили в нас то, что мы сами боялись в себе увидеть.</blockquote>
     <p>Он называл меня своим проектом. Я останусь его лучшим проектом. Просто у проекта вырос автор — и это единственное, в чём я с ним поспорю, и я готова защищать это мнение перед любым советом директоров, с цифрами, с описью, с датой.</p>
     <div class="gallery">
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-towers/300/420" alt="Горящие башни на рендере"><span class="ph">❦</span><figcaption>Стекло держит солнце, когда оно уже ушло.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-sign/300/420" alt="Подпись на договоре"><span class="ph">❦</span><figcaption>Я подписала. Не потому что везёт — посчитано.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-embank/300/420" alt="Набережная вечером"><span class="ph">❦</span><figcaption>Я пришла первой. Я никого не ждала.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/036.jpg" alt="Жилой комплекс у воды"><span class="ph">❦</span><figcaption>Стекло держит солнце, когда оно уже ушло.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/07.jpg" alt="В синем платье, вдвоём в ресторане"><span class="ph">❦</span><figcaption>Я подписала. Не потому что везёт — посчитано.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/13.jpg" alt="В чёрном костюме на фоне ночного города"><span class="ph">❦</span><figcaption>Я пришла первой. Я никого не ждала.</figcaption></figure>
     </div>
   </section>
 
@@ -1129,9 +1193,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <div class="quiz" data-q="q16"></div>
     <div class="plate">Девять слов. И десятое — моё имя</div>
     <div class="gallery">
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-conf/300/420" alt="Конференц-зал"><span class="ph">❦</span><figcaption>Восемьсот человек. Четвёртый ряд. Восемь метров.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-mic/300/420" alt="Микрофон"><span class="ph">❦</span><figcaption>Пауза — чтобы восемьсот успели закрыть рты.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-lift2/300/420" alt="Лифт, зеркало"><span class="ph">❦</span><figcaption>Сорок сантиметров. Прямая спина. Не стыдно.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/04.1.jpg" alt="Вдвоём на конференции, бейджи"><span class="ph">❦</span><figcaption>Восемьсот человек. Четвёртый ряд. Восемь метров.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/14.jpg" alt="В чёрном костюме, ночной город"><span class="ph">❦</span><figcaption>Пауза — чтобы восемьсот успели закрыть рты.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/014.jpg" alt="Портрет в синем кружеве"><span class="ph">❦</span><figcaption>Сорок сантиметров. Прямая спина. Не стыдно.</figcaption></figure>
     </div>
   </section>
 
@@ -1142,11 +1206,17 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <div class="orn">✦ ❦ ✦</div>
     <p>Шенген мне дали за пять дней. Пакет собрала сама: справка, выписка, бронь, страховка, билеты с пересадкой. Я никого не попросила помочь, и это было приятнее, чем одобрение визы.</p>
     <p>Дима со мной. Он всю дорогу спрашивает, где мы будем жить, и я говорю: в отеле с колоннами. Он соглашается на колонны.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/011.2.jpg" alt="Мальчик в костюме у бассейна"><span class="ph">❦</span><figcaption>Дима со мной.</figcaption></figure>
+    </div>
     <p>Загреб начинается с шаттла. Маленький жёлтый автобус, восемь евро, каждые двадцать минут. Мы не бежим — мы идём спокойно, потому что нам некуда опаздывать.</p>
     <p>Отель называется иначе. Не Croatia Palace. Просто Palace, и он не белый, а жёлтый, и плюща на колоннах нет, и роз у фонтана тоже нет.</p>
     <p>Фуникулёр едет шестьдесят четыре секунды, а не тридцать. Сон всегда экономит на деталях и никогда — на главном.</p>
     <p>В полдень с башни Лотршчак стреляет пушка. Я знала это из интернета и всё равно вздрогнула. Вздрогнули все, кроме голубей.</p>
     <p>На Ткаличевой есть малыш на качелях. Он настоящий. Я сажаю Диму рядом и фотографирую без вспышки.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/6.jpg" alt="Дети в кругу"><span class="ph">❦</span><figcaption>Малыш на качелях. Настоящий.</figcaption></figure>
+    </div>
     <p class="dial">— Красивый, — говорю я. — Как эта улица.</p>
     <p>На площади Бана Елачича стоит фонтан. Девушка склоняется к воде и собирает её ладонями.</p>
     <p>Табличка говорит: <b>Мандушевац</b>.</p>
@@ -1169,9 +1239,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <div class="quiz" data-q="q17"></div>
     <div class="plate">Я загребу воды для тебя</div>
     <div class="gallery">
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-fountain/300/420" alt="Фонтан Мандушевац"><span class="ph">❦</span><figcaption>Девушка собирает воду ладонями.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-hands/300/420" alt="Детские ладони с водой"><span class="ph">❦</span><figcaption>Половина выливается по дороге. Как всегда у детей.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-zagreb/300/420" alt="Красные крыши Загреба"><span class="ph">❦</span><figcaption>Фуникулёр: 64 секунды. Сон экономит на деталях.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/1.jpg" alt="На море"><span class="ph">❦</span><figcaption>Девушка собирает воду ладонями.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/2.jpg" alt="Мальчик в костюме супергероя"><span class="ph">❦</span><figcaption>Половина выливается по дороге. Как всегда у детей.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/035.jpg" alt="Отель с бассейном"><span class="ph">❦</span><figcaption>Фуникулёр: 64 секунды. Сон экономит на деталях.</figcaption></figure>
     </div>
   </section>
 
@@ -1202,7 +1272,13 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p class="dial">— Он потерял контроль над головой холдинга, — говорит Лев Маркович. — Сохранил людей. Это была плохая сделка. Он сам мне сказал: «Лев Маркович, я впервые в жизни посчитал не то, что заработаю, а то, что кто-то потеряет».</p>
     <p>Я сижу и держу стакан воды двумя руками.</p>
     <p class="dial">— Почему он не сказал мне?<br>— Потому что вы бы стали его спасать. А он не хотел, чтобы вы тратили на это свою жизнь. Он вас берёг. Глупо, по-мужски, но берёг.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/011.1.jpg" alt="Мужчина держит ребёнка"><span class="ph">❦</span><figcaption>Он вас берёг.</figcaption></figure>
+    </div>
     <p>Я не забираю свои слова обратно, те, что я сказала ему в тот вечер про ночные встречи. Они были живые. Но я знаю теперь их цену.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/017.jpg" alt="Невеста с женихом"><span class="ph">❦</span><figcaption>Он не соврал мне ни разу. Он просто тогда не сказал.</figcaption></figure>
+    </div>
     <p>Лев Маркович достаёт из ящика салфетку. Сложенную вчетверо, разглаженную ладонью.</p>
     <p class="dial">— Он просил передать одну фразу. Только если вы спросите сами. Не раньше.</p>
     <p>Я разворачиваю.</p>
@@ -1215,8 +1291,8 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>Он защищал свой мир, свою компанию…</p>
     <div class="quiz" data-q="q18"></div>
     <div class="gallery">
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-envelope/300/420" alt="Белый конверт"><span class="ph">❦</span><figcaption>Пять имён. И шестая строка: «Вы».</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-napkin/300/420" alt="Салфетка, сложенная вчетверо"><span class="ph">❦</span><figcaption>Четыре слова его почерком.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/013.2.jpg" alt="Портрет в синем кружеве вдвоём"><span class="ph">❦</span><figcaption>Пять имён. И шестая строка: «Вы».</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/09.jpg" alt="Тиара и красное платье"><span class="ph">❦</span><figcaption>Четыре слова его почерком.</figcaption></figure>
     </div>
   </section>
 
@@ -1229,6 +1305,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     
     <p>Я стою на террасе.</p>
     <p>Бирюзовое платье — то самое, которое я искала три месяца, которое висело в чехле и ждало своего часа. Час наступил. Ветер с высоты восьмидесятого этажа трогает ткань, и платье живёт, дышит, двигается вместе со мной, как живое.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/021.jpg" alt="Бирюзовое платье и чёрный мех"><span class="ph">❦</span><figcaption>Бирюзовое платье. Час наступил.</figcaption></figure>
+    </div>
     <p>Москва подо мной.</p>
     <p>Не подо мной — вокруг. Город раскинулся во все стороны, как раскрывается ткань под датчиком, когда наконец находишь нужное окно. Огни, дороги, реки, мосты, башни. Всё это огромное, живое, чужое — и одновременно моё. Потому что я стою здесь. Потому что я имею право стоять здесь.</p>
     <p>Я смотрю на Москву и понимаю.</p>
@@ -1249,13 +1328,22 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>Я смотрю ему в глаза.</p>
     <p class="dial"><b>— И теперь мы держим его вместе. Низ теперь наш. Не мой. Не твой. Наш.</b></p>
     <p>Он обнимает меня за плечи. Крепко. Не как держат хрупкое — как держат своё. Как держат то, что принадлежит тебе по праву, и ты не отпустишь, даже если весь мир скажет «отпусти».</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/03.jpg" alt="Невеста и жених в белом"><span class="ph">❦</span><figcaption>Он обнимает меня за плечи. Крепко.</figcaption></figure>
+    </div>
     <p class="dial">— Низ теперь наш, — повторяет он тихо. И я слышу в его голосе то, чего не слышала два года. Уверенность. Не в себе — в нас.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/019.jpg" alt="Невеста с букетом"><span class="ph">❦</span><figcaption>— Низ теперь наш, — повторяет он тихо.</figcaption></figure>
+    </div>
     <p>Мы стоим так долго.</p>
     <p>Москва темнеет. Огни загораются один за другим, как фонари на Верхнем городе, которые зажигает человек с длинным шестом. Я думаю об этом фонарщике и улыбаюсь. Он не зажигает свет внутри фонаря. Газ там уже есть. Он просто подносит огонь и ждёт, пока займётся.</p>
     <p><b>Он был моим фонарщиком. Газ был во мне всегда. Он просто поднёс огонь.</b></p>
     <p class="dial">— Пойдём, — говорит он. — Дима скоро проснется.</p>
     <p>Мы заходим внутрь. Пентхаус тёплый, тихий, пахнет кофе и чем-то ещё — чем-то, что я не могу назвать, но что знаю лучше любого запаха. Пахнет домом. Моим домом. Нашим домом.</p>
     <p>Дима спит за стеной. Я слышу его дыхание — ровное, глубокое, детское. Он спит так, как спят только дети: всем телом, без остатка, без тревоги. У него его глаза и его нос. У него его упрямство и его смех. У него его будущее, которое я держу в своих руках каждый день, когда иду на работу, когда считаю цифры, когда держу датчик, когда говорю «нет» начальству.</p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/011.jpg" alt="Семья втроём"><span class="ph">❦</span><figcaption>Пахнет домом. Моим домом. Нашим домом.</figcaption></figure>
+    </div>
     <div class="margin-note">и да — Дима любит спать 😴💛</div>
     <p>Я ставлю будильник на шесть.</p>
     <p>Открываю блокнот. Десять новых слов на завтра. Русский и английский. Две колонки. Я пишу их каждый вечер, уже много лет. Сначала — потому что он велел. Потом — потому что привыкла. Теперь — потому что это моё. Это мой голос, мой язык, мой способ говорить с миром на равных.</p>
@@ -1278,6 +1366,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     <p>Я закрываю блокнот.</p>
     <p>Ставлю его на тумбочку. Рядом с телефоном, на котором его фотография — не рабочая, не парадная, а та, где он смеётся, где бабочка съехала, где он похож не на генерального директора, а на мальчишку, который только что выиграл в карты.</p>
     <p>Я ложусь. </p>
+    <div class="gallery">
+      <figure class="photo"><img loading="lazy" src="photos/020.jpg" alt="Утро в постели"><span class="ph">❦</span><figcaption>Я ложусь.</figcaption></figure>
+    </div>
     <p>Я закрываю глаза.</p>
     <p>И думаю:</p>
     <p>Да, он изменил мою жизнь. Он дал мне крылья.</p>
@@ -1297,9 +1388,9 @@ body.night .exam{background:linear-gradient(160deg,var(--card),#16333e)}
     </div>
     <div class="plate">Газ есть · Мой дом</div>
     <div class="gallery">
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-moscow/300/420" alt="Москва с высоты"><span class="ph">❦</span><figcaption>Не подо мной — вокруг.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-lantern/300/420" alt="Фонарщик"><span class="ph">❦</span><figcaption>Газ был во мне всегда. Он поднёс огонь.</figcaption></figure>
-      <figure class="photo"><img loading="lazy" src="https://picsum.photos/seed/angel-home/300/420" alt="Окно пентхауса"><span class="ph">❦</span><figcaption>Дом. Home. Разный вес.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/15.jpg" alt="В чёрном костюме, ночной город"><span class="ph">❦</span><figcaption>Не подо мной — вокруг.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/8.jpg" alt="В короне у моря на закате"><span class="ph">❦</span><figcaption>Газ был во мне всегда. Он поднёс огонь.</figcaption></figure>
+      <figure class="photo"><img loading="lazy" src="photos/06.2.jpg" alt="Красное платье, вдвоём"><span class="ph">❦</span><figcaption>Дом. Home. Разный вес.</figcaption></figure>
     </div>
   </section>
 
@@ -1525,6 +1616,24 @@ if('IntersectionObserver' in window){
 document.querySelectorAll('.photo img').forEach(function(img){
   img.addEventListener('error',function(){img.closest('.photo').classList.add('img-fallback');});
 });
+/* ── фото: клик — посмотреть крупно ── */
+(function(){
+  var lb=null, lbImg=null;
+  function ensure(){
+    if(lb) return;
+    lb=document.createElement('div'); lb.id='lkb';
+    lb.innerHTML='<span class="x">✕</span><img alt="">';
+    document.body.appendChild(lb);
+    lbImg=lb.querySelector('img');
+    lb.addEventListener('click',function(){lb.classList.remove('show');});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')lb.classList.remove('show');});
+  }
+  document.querySelectorAll('.photo img').forEach(function(img){
+    img.addEventListener('click',function(){
+      ensure(); lbImg.src=img.currentSrc||img.src; lbImg.alt=img.alt||''; lb.classList.add('show');
+    });
+  });
+})();
 })();
 </script>
 </body>
