@@ -301,6 +301,11 @@ footer a{color:var(--gold);font-weight:800;text-decoration:none}
 <section id="topics" class="section">
 <div class="wrap">
 <h2>Темы</h2>
+<div class="gtools">
+<button class="ab" onclick="kmExport()" title="Скачать глоссарий и полные тексты тем одним .js-файлом">⬇ Скачать .js</button>
+<button class="ab" onclick="kmPickFile()" title="Загрузить .js-файл блокнота, скачанный на другом компьютере">⬆ Вставить .js</button>
+<span class="note">Блокнот переезжает одним файлом: скачала на работе → вставила дома. Глоссарий и полные тексты тем.</span>
+</div>
 <div class="topics" id="topicsGrid"></div>
 </div>
 </section>
@@ -334,6 +339,8 @@ footer a{color:var(--gold);font-weight:800;text-decoration:none}
 <div class="gtools">
 <button class="ab" id="gAll" onclick="gLetter=null;renderGloss()">Все</button>
 <input type="text" id="gSearch" placeholder="🔍 Поиск по словам и объяснениям…" oninput="renderGloss()">
+<button class="ab" onclick="kmExport()" title="Скачать глоссарий и темы одним .js-файлом — для переноса на другой компьютер">⬇ Скачать .js</button>
+<button class="ab" onclick="kmPickFile()" title="Загрузить .js-файл блокнота, скачанный на другом компьютере">⬆ Вставить .js</button>
 </div>
 <div class="wlist" id="gList"></div>
 <div class="addform">
@@ -665,7 +672,7 @@ M.z={'90':1.2816,'95':1.6449,'99':2.3263};
 M.port=function(rows,c){var n=rows.length,er=0,v=0;for(var i=0;i<n;i++){er+=rows[i][0]*rows[i][1];for(var j=0;j<n;j++)v+=rows[i][0]*rows[j][0]*rows[i][2]*rows[j][2]*c[i][j];}return{er:er,sd:Math.sqrt(Math.max(v,0))};};
 M.annuity=function(P,r,n){return n<=0?null:r>0?P*r/(1-Math.pow(1+r,-n)):P/n;};
 M.bondPrice=function(y,f,c,m,Y){var N=Math.round(Y*m),yp=y/100/m,cp=f*c/100/m,p=0;for(var t=1;t<=N;t++)p+=cp/Math.pow(1+yp,t);return p+f/Math.pow(1+yp,N);};
-M.ytm=function(price,f,c,m,Y){var lo=-.5,hi=3,g=function(y){return M.bondPrice(y,f,c,m,Y)-price;},fl=g(lo),fh=g(hi);if(fl*fh>0)return null;for(var i=0;i<120;i++){var mid=(lo+hi)/2,fm=g(mid);if(fl*fm<=0){hi=mid;fh=fm;}else{lo=mid;fl=fm;}}return (lo+hi)/2;};
+M.ytm=function(price,f,c,m,Y){var lo=-50,hi=100,g=function(y){return M.bondPrice(y,f,c,m,Y)-price;},fl=g(lo),fh=g(hi);if(fl*fh>0)return null;for(var i=0;i<120;i++){var mid=(lo+hi)/2,fm=g(mid);if(fl*fm<=0){hi=mid;fh=fm;}else{lo=mid;fl=fm;}}return (lo+hi)/2;};
 M.dur=function(y,f,c,m,Y){var N=Math.round(Y*m),yp=y/100/m,cp=f*c/100/m,pv=0,w=0;for(var t=1;t<=N;t++){var cf=cp+(t===N?f:0),d=cf/Math.pow(1+yp,t);pv+=d;w+=d*t/m;}var mac=w/pv;return{mac:mac,mod:mac/(1+yp),price:pv};};
 M.ltv=function(a,gm,ch,mo,d){var g=gm/100,c=ch/100,dm=Math.pow(1+d/100,1/12)-1,s=0;for(var t=1;t<=mo;t++)s+=a*g*Math.pow(1-c,t-1)/Math.pow(1+dm,t-1);return s;};
 M.ndfl=function(a){var b=[[24e5,.13],[5e6,.15],[2e7,.18],[5e7,.20],[Infinity,.22]],p=0,t=0;for(var i=0;i<b.length;i++){if(a>p){t+=(Math.min(a,b[i][0])-p)*b[i][1];p=b[i][0];}else break;}return t;};
@@ -904,6 +911,7 @@ applyTheme();bindControls();render();
 <iframe id="bookFrame" title="Книга"></iframe>
 </div>
 <div id="toast"></div>
+<input type="file" id="kmFile" accept=".js,.json,text/javascript,application/json" style="display:none" onchange="kmImportFile(this)">
 <script>
 /* ================= УТИЛИТЫ ================= */
 const $=id=>document.getElementById(id);
@@ -1419,6 +1427,78 @@ else{s.textContent='Фото пока не подключены — карточ
 ['Бордо и золото','Атласная лента','Золотые карты'].forEach((t,i)=>{const f=document.createElement('figure');f.className='ph';f.innerHTML='<b>'+t+'</b><span>сюда встанет фото '+(i+1)+'.jpg</span>';gal.appendChild(f)});
 const gn=$('gNote');if(gn)gn.style.display='block'}}
 const hb=new Image();hb.onload=()=>{$('heroBg').style.backgroundImage="url('photos/01.jpg')"};hb.src='photos/01.jpg';
+/* ================= ПЕРЕНОС БЛОКНОТА: СКАЧАТЬ / ВСТАВИТЬ .js ================= */
+function kmCollect(){
+const topics={};
+for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+if(/^km_txt_\d+_\d+$/.test(k)){const v=store.get(k,null);if(typeof v==='string'&&v)topics[k]=v}}
+return{format:'km-notebook',version:1,exported_at:new Date().toISOString(),glossary:gloss,topics:topics};
+}
+function kmExport(){
+const data=kmCollect(),n=Object.keys(data.topics).length;
+const head='/* Кабинет Макса — блокнот: глоссарий ('+gloss.length+' слов) и темы ('+n+' полных текстов).\n   Создан: '+new Date().toLocaleString('ru')+'.\n   Перенос на другой компьютер: открой сайт → Глоссарий или Темы → «⬆ Вставить .js» → выбери этот файл.\n   Файл ничего не запускает — это данные в формате JSON. */\n';
+const blob=new Blob([head+'window.__KM_NOTEBOOK__='+JSON.stringify(data,null,1)+';\n'],{type:'text/javascript;charset=utf-8'});
+const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+const d=new Date(),p=x=>String(x).padStart(2,'0');
+a.download='kabinet-maksa-bloknot-'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+'.js';
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+toast('Скачано: '+gloss.length+' слов · '+n+' текстов тем ✦');
+}
+function kmPickFile(){const f=$('kmFile');f.value='';f.click()}
+function kmParse(text){
+let obj=null;
+try{obj=JSON.parse(text)}catch(e){}
+if(!obj){const m=String(text).match(/window\.__KM_NOTEBOOK__\s*=\s*/);
+if(m){const s=text.slice(m.index+m[0].length).trim().replace(/;\s*$/,'');try{obj=JSON.parse(s)}catch(e){}}}
+return(obj&&typeof obj==='object'&&obj.format==='km-notebook')?obj:null;
+}
+function kmImportFile(inp){
+const f=inp.files&&inp.files[0];if(!f)return;
+const r=new FileReader();
+r.onload=()=>{const data=kmParse(String(r.result));
+if(!data){toast('Это не файл блокнота Кабинета Макса 🙁');return}
+kmApply(data)};
+r.onerror=()=>toast('Не удалось прочитать файл');
+r.readAsText(f,'utf-8');
+}
+function kmApply(data){
+const before=JSON.parse(JSON.stringify(gloss)),oldTopics={};
+let added=0,updated=0,tNew=0,tUpd=0;
+const byWord={};gloss.forEach(w=>{byWord[w.w.trim().toLowerCase()]=w});
+(Array.isArray(data.glossary)?data.glossary:[]).forEach(it=>{
+if(!it||typeof it.w!=='string'||typeof it.d!=='string'||!it.w.trim()||!it.d.trim())return;
+const w=it.w.trim(),d=it.d.trim(),l=letterOf(w),key=w.toLowerCase();
+const st=(it.st===0||it.st===1||it.st===2)?it.st:0;
+const ts=(typeof it.ts==='number'&&isFinite(it.ts))?it.ts:Date.now();
+const ex=byWord[key];
+if(ex){if(ex.d!==d||ex.st!==st||ex.L!==l.L){ex.d=d;ex.st=st;ex.lang=l.lang;ex.L=l.L;if(ts>ex.ts)ex.ts=ts;updated++}}
+else{const id=(typeof it.id==='string'&&it.id&&!gloss.some(x=>x.id===it.id))?it.id:uid();
+const nw={id:id,w:w,d:d,lang:l.lang,L:l.L,st:st,ts:ts};gloss.push(nw);byWord[key]=nw;added++}
+});
+const tp=(data.topics&&typeof data.topics==='object')?data.topics:{};
+Object.keys(tp).forEach(k=>{
+const m=k.match(/^km_txt_(\d+)_(\d+)$/),v=tp[k];
+if(!m||typeof v!=='string'||!v.trim())return;
+const i=+m[1],j=+m[2];
+if(i>=TOPICS.length||j>=TOPICS[i].a.length)return;
+const old=store.get(k,null);
+if(old===v)return;
+oldTopics[k]=old;store.set(k,v);
+if(old===null)tNew++;else tUpd++;
+});
+gSave();renderGloss();
+const parts=[];
+if(added)parts.push('+'+added+' слов');
+if(updated)parts.push('обновлено слов: '+updated);
+if(tNew)parts.push('+'+tNew+' текстов тем');
+if(tUpd)parts.push('обновлено текстов тем: '+tUpd);
+toast(parts.length?('Блокнот обновлён: '+parts.join(' · ')+' ✦'):'В файле нет ничего нового — всё уже на месте',
+()=>{gloss.length=0;before.forEach(w=>gloss.push(w));
+Object.keys(oldTopics).forEach(k=>{if(oldTopics[k]===null)localStorage.removeItem(k);else store.set(k,oldTopics[k])});
+gSave();renderGloss()});
+}
+
 /* ================= РАБОЧИЙ СТОЛ / REVEAL ================= */
 function refreshDesk(){
 $('dsGloss').textContent=gloss.length+' слов';
